@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Gowthami 2027 Interactive Telugu Panchangam Calendar</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display, Inter, Noto Sans Telugu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              DEFAULT: '#0D3B2E',
+              light: '#134E3A',
+              dark: '#08261D',
+            },
+            gold: {
+              DEFAULT: '#C9A24B',
+              bright: '#D4AF37',
+              soft: '#F5EEDB',
+            },
+            cream: '#FAF8F3',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            telugu: ['"Noto Sans Telugu"', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F3;
+      color: #1F2937;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-telugu {
+      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+    }
+    /* Hide scrollbar for horizontal month pills while allowing scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Smooth modal animation */
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+        opacity: 0.7;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Header Banner -->
+  <header class="bg-forest text-cream relative overflow-hidden shadow-lg border-b-2 border-gold">
+    <!-- Subtle decorative gold pattern overlay -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none"
+         style="background-image: radial-gradient(#D4AF37 1px, transparent 1px); background-size: 18px 18px;">
+    </div>
+
+    <div class="max-w-3xl mx-auto px-4 pt-5 pb-4 relative z-10">
+      <div class="flex items-start justify-between gap-3">
+        <!-- Brand Identity -->
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="inline-block px-2 py-0.5 text-[10px] font-semibold tracking-widest uppercase bg-gold/20 text-gold-bright border border-gold/40 rounded-full">
+              ESTD: 1988
+            </span>
+            <span class="text-[11px] text-gold-soft/90 italic font-serif truncate">
+              Built on Trust &amp; Transparency
+            </span>
+          </div>
+          <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-gold-bright leading-tight">
+            SRI GOWTHAMI
+          </h1>
+          <p class="text-xs sm:text-sm text-cream/90 font-medium mt-0.5">
+            2027 Interactive Telugu Panchangam Calendar
+          </p>
+          <p class="font-telugu text-[11px] sm:text-xs text-gold-soft/90 mt-1 leading-snug">
+            స్వస్తిశ్రీ చాంద్రమాన శ్రీ పరాభవ / శ్రీ ప్లవంగ నామ సంవత్సరం
+          </p>
+        </div>
+
+        <!-- GSK Octagonal Faceted Diamond Monogram Badge -->
+        <button
+          id="monogramBtn"
+          type="button"
+          title="Crafted by GSK"
+          aria-label="Crafted by GSK Monogram"
+          class="group relative flex-shrink-0 focus:outline-none p-1 transition-transform active:scale-95"
+        >
+          <svg width="56" height="56" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-md">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F5DF98" />
+                <stop offset="50%" stop-color="#C9A24B" />
+                <stop offset="100%" stop-color="#9A7426" />
+              </linearGradient>
+              <linearGradient id="innerFacet" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#08261D" />
+                <stop offset="100%" stop-color="#134E3A" />
+              </linearGradient>
+            </defs>
+            <!-- Outer Octagon -->
+            <polygon points="30,6 70,6 94,30 94,70 70,94 30,94 6,70 6,30"
+                     fill="url(#innerFacet)" stroke="url(#goldGrad)" stroke-width="4" />
+            <!-- Faceted Inner Ring -->
+            <polygon points="34,14 66,14 86,34 86,66 66,86 34,86 14,66 14,34"
+                     fill="none" stroke="url(#goldGrad)" stroke-width="1.4" opacity="0.85" />
+            <!-- Subtle Diamond Facet Lines -->
+            <line x1="30" y1="6" x2="34" y2="14" stroke="#D4AF37" stroke-width="1" opacity="0.7" />
+            <line x1="70" y1="6" x2="66" y2="14" stroke="#D4AF37" stroke-width="1" opacity="0.7" />
+            <line x1="94" y1="30" x2="86" y2="34" stroke="#D4AF37" stroke-width="1" opacity="0.7" />
+            <line x1="94" y1="70" x2="86" y2="66" stroke="#D4AF37" stroke-width="1" opacity="0.7" />
+            <line x1="70" y1="94" x2="66" y2="86" stroke="#D4AF37" stroke-width="1" opacity="0.7" />
+            <line x1="30" y1="94" x2="34" y2="86" stroke="#D4AF37" stroke-width="1" opacity="0.7" />
+            <line x1="6" y1="70" x2="14" y2="66" stroke="#D4AF37" stroke-width="1" opacity="0.7" />
+            <line x1="6" y1="30" x2="14" y2="34" stroke="#D4AF37" stroke-width="1" opacity="0.7" />
+            <!-- GSK Initials -->
+            <text x="50" y="57" text-anchor="middle"
+                  font-family="'Playfair Display', Georgia, serif"
+                  font-size="25" font-weight="700" letter-spacing="1.5"
+                  fill="url(#goldGrad)">
+              GSK
+            </text>
+          </svg>
+          <!-- Tooltip Popup -->
+          <span id="monogramTooltip"
+                class="hidden absolute right-0 top-16 whitespace-nowrap bg-gold text-forest-dark text-[11px] font-semibold px-2.5 py-1 rounded-md shadow-lg z-30">
+            Crafted by GSK (@gsk_monogram)
+          </span>
+        </button>
+      </div>
+
+      <!-- Panchangakartha Credit -->
+      <div class="mt-3 pt-2.5 border-t border-gold/30 flex flex-wrap items-center justify-between gap-2 text-[11px] text-cream/85 font-telugu">
+        <span>పంచాంగకర్త: శ్రీ తంగిరాల వేంకట కృష్ణ పూర్ణ ప్రసాద సిద్ధాంతి (టి.టి.డి. ఆస్థాన సిద్ధాంతి), రేలంగి</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tip Banner -->
+  <div class="bg-gold-soft border-b border-gold/30 text-forest-dark">
+    <div class="max-w-3xl mx-auto px-4 py-2 flex items-center justify-between gap-2 text-xs">
+      <span class="font-medium flex items-center gap-1.5">
+        <span class="inline-block w-2 h-2 rounded-full bg-gold"></span>
+        Tap any date to view its Panchangam • Share on WhatsApp
+      </span>
+      <button id="toggleTipsBtn" type="button" class="text-forest font-semibold underline underline-offset-2 text-[11px] whitespace-nowrap">
+        Tips
+      </button>
+    </div>
+    <div id="tipsPanel" class="hidden max-w-3xl mx-auto px-4 pb-2.5 text-[11px] text-forest/90 leading-relaxed">
+      • Add this link to your phone Home Screen for quick daily access.<br />
+      • Inside any date card, tap <strong>“Share this Date on WhatsApp”</strong> to send a neatly formatted Panchangam card to your family group.
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-3 sm:px-4 py-4">
+
+    <!-- Month Switcher Pills -->
+    <section class="mb-4">
+      <div class="flex items-center justify-between mb-2 px-1">
+        <h2 id="currentMonthHeading" class="font-serif text-lg sm:text-xl font-bold text-forest">
+          January 2027
+        </h2>
+        <span id="currentMonthTelugu" class="font-telugu text-xs sm:text-sm font-semibold text-gold bg-forest px-2.5 py-0.5 rounded-full">
+          జనవరి 2027
+        </span>
+      </div>
+      <div id="monthPills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1.5 -mx-1 px-1">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Calendar Grid Card -->
+    <section class="bg-white rounded-2xl shadow-sm border border-gold/30 overflow-hidden">
+      <!-- Weekday Headers -->
+      <div class="grid grid-cols-7 bg-forest text-cream text-center border-b border-gold/40">
+        <div class="py-2 text-[11px] font-semibold border-r border-gold/20 bg-red-900/50">
+          SUN<div class="font-telugu text-[10px] font-normal text-gold-soft">ఆది</div>
+        </div>
+        <div class="py-2 text-[11px] font-semibold border-r border-gold/20">
+          MON<div class="font-telugu text-[10px] font-normal text-gold-soft">సోమ</div>
+        </div>
+        <div class="py-2 text-[11px] font-semibold border-r border-gold/20">
+          TUE<div class="font-telugu text-[10px] font-normal text-gold-soft">మంగళ</div>
+        </div>
+        <div class="py-2 text-[11px] font-semibold border-r border-gold/20">
+          WED<div class="font-telugu text-[10px] font-normal text-gold-soft">బుధ</div>
+        </div>
+        <div class="py-2 text-[11px] font-semibold border-r border-gold/20">
+          THU<div class="font-telugu text-[10px] font-normal text-gold-soft">గురు</div>
+        </div>
+        <div class="py-2 text-[11px] font-semibold border-r border-gold/20">
+          FRI<div class="font-telugu text-[10px] font-normal text-gold-soft">శుక్ర</div>
+        </div>
+        <div class="py-2 text-[11px] font-semibold">
+          SAT<div class="font-telugu text-[10px] font-normal text-gold-soft">శని</div>
+        </div>
+      </div>
+
+      <!-- Days Grid -->
+      <div id="calendarGrid" class="grid grid-cols-7 divide-x divide-y divide-gray-100">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Legend -->
+    <div class="flex flex-wrap items-center justify-center gap-4 mt-3 text-[11px] text-gray-600">
+      <div class="flex items-center gap-1.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+        <span>Festival / Auspicious Day</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+        <span>Sunday / Holiday</span>
+      </div>
+    </div>
+
+    <!-- Monthly Key Festivals List -->
+    <section id="monthFestivalsSection" class="mt-5 bg-white rounded-2xl border border-gold/30 p-4 shadow-sm">
+      <h3 class="font-serif text-base font-bold text-forest flex items-center gap-2 mb-2.5">
+        <span class="inline-block w-1.5 h-4 bg-gold rounded-full"></span>
+        Key Festivals &amp; Highlights
+      </h3>
+      <ul id="monthFestivalsList" class="space-y-2 text-xs font-telugu text-gray-800">
+        <!-- Populated by JS -->
+      </ul>
+    </section>
+
+    <!-- Projects & Contact Footer Card -->
+    <section class="mt-6 bg-forest text-cream rounded-2xl shadow-md border border-gold/40 overflow-hidden">
+      <div class="px-4 py-3 bg-forest-dark border-b border-gold/30 flex items-center justify-between">
+        <span class="font-serif text-sm sm:text-base font-semibold text-gold-bright tracking-wide">
+          ONGOING PROJECTS
+        </span>
+        <span class="text-[10px] uppercase tracking-widest text-gold-soft/80">
+          VMRDA • AP RERA
+        </span>
+      </div>
+      <div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Project 1 -->
+        <div class="bg-forest-light/70 rounded-xl p-3 border border-gold/25">
+          <div class="font-serif text-sm font-bold text-gold-bright">
+            SRI GOWTHAMI ENCLAVE
+          </div>
+          <p class="text-[11px] text-cream/90 mt-1 leading-snug">
+            Proposed VMRDA Layout, Near Gold Star Junction, L.Kota
+          </p>
+          <span class="inline-block mt-2 text-[10px] font-semibold text-gold-soft bg-forest-dark/70 px-2 py-0.5 rounded-full">
+            Gowthami Propertiees
+          </span>
+        </div>
+        <!-- Project 2 -->
+        <div class="bg-forest-light/70 rounded-xl p-3 border border-gold/25">
+          <div class="font-serif text-sm font-bold text-gold-bright">
+            GOWTHAMI VALLEY VIEW
+          </div>
+          <p class="text-[11px] text-cream/90 mt-1 leading-snug">
+            Gated Community Residential Plots @ Kondagangupudi Road, Boddam Junction, Near S.Kota
+          </p>
+          <span class="inline-block mt-2 text-[10px] font-semibold text-gold-soft bg-forest-dark/70 px-2 py-0.5 rounded-full">
+            SV Properties
+          </span>
+        </div>
+      </div>
+
+      <!-- Contact Details -->
+      <div class="px-4 py-3.5 bg-forest-dark/90 border-t border-gold/25 text-center text-[11px] sm:text-xs text-cream/90 space-y-1">
+        <div class="font-semibold text-gold-bright">
+          SRK Reddy, Managing Partner
+        </div>
+        <div>
+          #48-3-6, Gowthami Complex, Srinagar, Dwarakanagar, Visakhapatnam-16
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <a href="tel:+919866636279" class="text-gold-soft hover:text-gold-bright font-semibold">
+            📞 +91 986 663 6279
+          </a>
+          <span class="opacity-40">|</span>
+          <a href="https://www.gowthamigroup.com" target="_blank" rel="noopener noreferrer" class="text-gold-soft hover:text-gold-bright underline underline-offset-2">
+            www.gowthamigroup.com
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Google AI Professional Certificate Attribution Footer -->
+  <footer class="py-4 px-4 text-center">
+    <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-gold/30 shadow-sm text-[11px] text-gray-600 max-w-full">
+      <span class="leading-snug">
+        ✨ Interactive Prototype built by <strong class="text-forest">GSK</strong> as part of the
+        <strong class="text-forest">Google AI Professional Certificate</strong> — Powered with
+        <strong class="text-forest">Google Gemini</strong>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Bottom Sheet / Modal for Daily Panchangam -->
+  <div id="panchangamModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-[1px] animate-fade-in">
+    <div class="bg-cream w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl shadow-2xl border-t-2 sm:border-2 border-gold overflow-hidden animate-slide-up max-h-[90vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="bg-forest text-cream px-5 py-4 flex items-start justify-between gap-3">
+        <div>
+          <div id="modalDateEng" class="font-serif text-xl font-bold text-gold-bright leading-tight">
+            January 15, 2027
+          </div>
+          <div id="modalDateTel" class="font-telugu text-xs text-gold-soft mt-0.5">
+            శుక్రవారం • పుష్య శుద్ధ
+          </div>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Close"
+                class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-cream flex items-center justify-center text-lg leading-none">
+          &times;
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 space-y-3 overflow-y-auto">
+        <!-- Festival Highlight Banner (shown if festival exists) -->
+        <div id="modalFestivalBox" class="hidden bg-gold-soft border border-gold rounded-xl p-3">
+          <div class="text-[10px] uppercase tracking-wider font-bold text-forest/70 mb-0.5">
+            Festival / Special Note
+          </div>
+          <div id="modalFestivalText" class="font-telugu text-sm font-bold text-forest"></div>
+        </div>
+
+        <!-- Panchangam Grid Details -->
+        <div class="grid grid-cols-1 gap-2.5 text-sm">
+          <div class="bg-white rounded-xl p-3 border border-gold/25 flex justify-between items-start gap-2">
+            <span class="text-xs font-semibold text-gray-500 font-telugu">తిథి (Tithi)</span>
+            <span id="modalTithi" class="font-telugu text-right font-semibold text-forest"></span>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-gold/25 flex justify-between items-start gap-2">
+            <span class="text-xs font-semibold text-gray-500 font-telugu">నక్షత్రం (Nakshatram)</span>
+            <span id="modalNakshatram" class="font-telugu text-right font-semibold text-forest"></span>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-gold/25 flex justify-between items-start gap-2">
+            <span class="text-xs font-semibold text-gray-500 font-telugu">వర్జ్యం (Varjyam)</span>
+            <span id="modalVarjyam" class="font-telugu text-right font-semibold text-forest"></span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-white rounded-xl p-3 border border-gold/25">
+              <div class="text-[10px] font-semibold text-gray-500 font-telugu">సూర్యోదయం / సూర్యాస్తమయం</div>
+              <div id="modalSunTimes" class="font-sans text-xs font-bold text-forest mt-1"></div>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-gold/25">
+              <div class="text-[10px] font-semibold text-gray-500 font-telugu">రాహు కాలం / దుర్ముహూర్తం</div>
+              <div id="modalRahuDur" class="font-telugu text-[11px] font-semibold text-red-700 mt-1 leading-snug"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prototype Note for Non-Jan dates -->
+        <div id="modalPrototypeNote" class="hidden text-[11px] text-gray-600 bg-gray-100 rounded-xl p-2.5 border border-gray-200 text-center">
+          Full daily Panchangam for all 365 days will be loaded in the final hosted version.
+        </div>
+
+        <!-- WhatsApp Share Action -->
+        <button id="whatsappShareBtn" type="button"
+                class="w-full mt-2 bg-[#128C7E] hover:bg-[#0E7367] active:scale-[0.99] text-white font-semibold py-3 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.126.559 4.197 1.622 6.026l-1.622 5.974 6.135-1.609c1.774.967 3.776 1.477 5.865 1.477 6.627 0 12-5.373 12-12 0-6.627-5.373-12-12-12z"/>
+          </svg>
+          Share this Date on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    const MONTHS = [
+      { id: 0, name: 'January', short: 'Jan', telugu: 'జనవరి', days: 31, sun: '6:34 AM – 6:38 AM / 5:32 PM – 5:50 PM' },
+      { id: 1, name: 'February', short: 'Feb', telugu: 'ఫిబ్రవరి', days: 28, sun: '6:24 AM – 6:36 AM / 5:51 PM – 6:01 PM' },
+      { id: 2, name: 'March', short: 'Mar', telugu: 'మార్చి', days: 31, sun: '6:00 AM – 6:23 AM / 6:02 PM – 6:08 PM' },
+      { id: 3, name: 'April', short: 'Apr', telugu: 'ఏప్రిల్', days: 30, sun: '5:39 AM – 5:59 AM / 6:08 PM – 6:14 PM' },
+      { id: 4, name: 'May', short: 'May', telugu: 'మే', days: 31, sun: '5:29 AM – 5:39 AM / 6:15 PM – 6:26 PM' },
+      { id: 5, name: 'June', short: 'Jun', telugu: 'జూన్', days: 30, sun: '5:28 AM – 5:32 AM / 6:27 PM – 6:34 PM' },
+      { id: 6, name: 'July', short: 'Jul', telugu: 'జూలై', days: 31, sun: '5:32 AM – 5:41 AM / 6:31 PM – 6:35 PM' },
+      { id: 7, name: 'August', short: 'Aug', telugu: 'ఆగస్టు', days: 31, sun: '5:42 AM – 5:48 AM / 6:14 PM – 6:31 PM' },
+      { id: 8, name: 'September', short: 'Sep', telugu: 'సెప్టెంబర్', days: 30, sun: '5:49 AM – 5:53 AM / 5:49 PM – 6:13 PM' },
+      { id: 9, name: 'October', short: 'Oct', telugu: 'అక్టోబర్', days: 31, sun: '5:54 AM – 6:01 AM / 5:27 PM – 5:48 PM' },
+      { id: 10, name: 'November', short: 'Nov', telugu: 'నవంబర్', days: 30, sun: '6:02 AM – 6:16 AM / 5:20 PM – 5:27 PM' },
+      { id: 11, name: 'December', short: 'Dec', telugu: 'డిసెంబర్', days: 31, sun: '6:17 AM – 6:34 AM / 5:20 PM – 5:32 PM' },
+    ];
+
+    const WEEKDAYS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const WEEKDAYS_TE = ['ఆదివారం', 'సోమవారం', 'మంగళవారం', 'బుధవారం', 'గురువారం', 'శుక్రవారం', 'శనివారం'];
+
+    // Rahu Kalam & Durmuhurtam by weekday index (0 = Sunday)
+    const WEEKDAY_TIMINGS = [
+      'రాహు: 4:30 – 6:00 PM | దుర్ము: సా.4.06 – 4.50',
+      'రాహు: 7:30 – 9:00 AM | దుర్ము: ప.12.27 – 1.11',
+      'రాహు: 3:00 – 4:30 PM | దుర్ము: ఉ.8.47 – 9.31',
+      'రాహు: 12:00 – 1:30 PM | దుర్ము: ప.11.44 – 12.28',
+      'రాహు: 1:30 – 3:00 PM | దుర్ము: ఉ.10.16 – 11.00',
+      'రాహు: 10:30 – 12:00 PM | దుర్ము: ఉ.8.45 – 9.29',
+      'రాహు: 9:00 – 10:30 AM | దుర్ము: ఉ.6.35 – 8.02',
+    ];
+
+    // Full January 2027 Panchangam data from Sri Gowthami Calendar - 2027.pdf
+    const JAN_2027_DATA = {
+      1: { lunar: 'మార్గశిర బహుళ', tithi: 'మార్గశిర బ.నవమి సా.5.12', nakshatram: 'చిత్ర రా.9.37', varjyam: 'ఉ.శే.వ. 7.00 వ / తె.వ. 3.24 – 5.04', festival: 'ఆంగ్ల సంవత్సరాది (New Year)' },
+      2: { lunar: 'మార్గశిర బహుళ', tithi: 'దశమి సా.5.25', nakshatram: 'స్వాతి రా.10.29', varjyam: 'తె.వ. 4.23 – 6.05', festival: 'తిరుమల శ్రీవారి సన్నిధిని అధ్యయనోత్సవాలు' },
+      3: { lunar: 'మార్గశిర బహుళ', tithi: 'ఏకాదశి సా.6.08', nakshatram: 'విశాఖ రా.11.49', varjyam: 'తె.వ. 4.07 – 5.50', festival: 'సర్వ ఏకాదశి' },
+      4: { lunar: 'మార్గశిర బహుళ', tithi: 'ద్వాదశి రా.7.20', nakshatram: 'అనూరాధ రా.1.38', varjyam: 'వర్జ్యము లేదు', festival: '' },
+      5: { lunar: 'మార్గశిర బహుళ', tithi: 'త్రయోదశి రా.8.59', nakshatram: 'జ్యేష్ఠ తె.3.48', varjyam: 'ఉ.వ. 7.44 – 9.29', festival: '' },
+      6: { lunar: 'మార్గశిర బహుళ', tithi: 'చతుర్దశి రా.10.55', nakshatram: 'మూల తె.6.16', varjyam: 'ప.వ. 12.38 – 2.24 / తె.వ. 4.30 – 6.16', festival: 'మాసశివరాత్రి' },
+      7: { lunar: 'మార్గశిర బహుళ', tithi: 'అమావాస్య రా.1.03', nakshatram: 'పూర్వాషాఢ పూర్తి', varjyam: 'సా.వ. 4.55 – 6.41', festival: '' },
+      8: { lunar: 'పుష్య శుద్ధ', tithi: 'పుష్య శుద్ధ పాడ్యమి తె.3.13', nakshatram: 'పూ.షా. ఉ.8.52', varjyam: 'సా.వ. 5.44 – 7.30', festival: '' },
+      9: { lunar: 'పుష్య శుద్ధ', tithi: 'విదియ తె.5.13', nakshatram: 'ఉ.షా. ఉ.11.27', varjyam: 'ప.వ. 3.51 – 5.36', festival: 'చంద్రోదయం' },
+      10: { lunar: 'పుష్య శుద్ధ', tithi: 'తదియ పూర్తి', nakshatram: 'శ్రవణం ప.1.49', varjyam: 'సా.వ. 6.09 – 7.53', festival: '' },
+      11: { lunar: 'పుష్య శుద్ధ', tithi: 'తదియ ఉ.7.01', nakshatram: 'ధనిష్ఠ ప.3.52', varjyam: 'రా.వ. 11.33 – 1.15', festival: '' },
+      12: { lunar: 'పుష్య శుద్ధ', tithi: 'చవితి ఉ.8.18', nakshatram: 'శతభిషం సా.5.29', varjyam: 'రా.వ. 12.11 – 1.51', festival: '' },
+      13: { lunar: 'పుష్య శుద్ధ', tithi: 'పంచమి ఉ.9.06', nakshatram: 'పూ.భా. సా.6.37', varjyam: 'తె.వ. 4.29 – 6.08', festival: '' },
+      14: { lunar: 'పుష్య శుద్ధ', tithi: 'షష్ఠి ఉ.9.25', nakshatram: 'ఉ.భా. రా.7.17', varjyam: 'వర్జ్యము లేదు', festival: 'భోగి, మకరసంక్రమణం రా.2.59' },
+      15: { lunar: 'పుష్య శుద్ధ', tithi: 'సప్తమి ఉ.9.11', nakshatram: 'రేవతి రా.7.26', varjyam: 'ఉ.వ. 7.21 – 8.58', festival: 'సంక్రాంతి పండుగ' },
+      16: { lunar: 'పుష్య శుద్ధ', tithi: 'అష్టమి ఉ.8.30', nakshatram: 'అశ్విని రా.7.10', varjyam: 'ప.వ. 3.12 – 4.47 / తె.వ. 4.29 – 6.02', festival: 'కనుమ' },
+      17: { lunar: 'పుష్య శుద్ధ', tithi: 'నవమి ఉ.7.20, దశమి తె.5.44', nakshatram: 'భరణి సా.6.28', varjyam: 'తె.వ. 5.57 – 7.29', festival: 'ముక్కనుమ' },
+      18: { lunar: 'పుష్య శుద్ధ', tithi: 'ఏకాదశి తె.3.54', nakshatram: 'కృత్తిక సా.5.27', varjyam: 'ఉ.శే.వ. 7.29 వ', festival: 'స్మార్త ఏకాదశి' },
+      19: { lunar: 'పుష్య శుద్ధ', tithi: 'ద్వాదశి రా.1.49', nakshatram: 'రోహిణి సా.4.09', varjyam: 'ఉ.వ. 8.35 – 10.06 / రా.వ. 9.24 – 10.54', festival: 'వైష్ణవ, మాధ్వ ఏకాదశి' },
+      20: { lunar: 'పుష్య శుద్ధ', tithi: 'త్రయోదశి రా.11.34', nakshatram: 'మృగశిర ప.2.39', varjyam: 'రా.వ. 10.28 – 11.58', festival: '' },
+      21: { lunar: 'పుష్య శుద్ధ', tithi: 'చతుర్దశి రా.9.15', nakshatram: 'ఆర్ద్ర ప.1.02', varjyam: 'రా.వ. 12.11 – 1.40', festival: '' },
+      22: { lunar: 'పుష్య శుద్ధ', tithi: 'పూర్ణిమ రా.6.53', nakshatram: 'పునర్వసు ఉ.11.21', varjyam: 'సా.వ. 6.48 – 8.17', festival: 'పుష్య పూర్ణిమ' },
+      23: { lunar: 'పుష్య బహుళ', tithi: 'పుష్య బహుళ పాడ్యమి సా.4.37', nakshatram: 'పుష్యమి ఉ.9.43', varjyam: 'రా.వ. 9.43 – 11.13', festival: '' },
+      24: { lunar: 'పుష్య బహుళ', tithi: 'విదియ ప.2.31', nakshatram: 'ఆశ్లేష ఉ.8.13', varjyam: 'రా.వ. 7.34 – 9.05', festival: '' },
+      25: { lunar: 'పుష్య బహుళ', tithi: 'తదియ ప.12.37', nakshatram: 'మఘ ఉ.6.56', varjyam: 'ప.వ. 2.37 – 4.09', festival: '' },
+      26: { lunar: 'పుష్య బహుళ', tithi: 'చవితి ఉ.11.01', nakshatram: 'హస్త తె.5.23', varjyam: 'ప.వ. 1.01 – 2.35', festival: 'రిపబ్లిక్ డే (Republic Day)' },
+      27: { lunar: 'పుష్య బహుళ', tithi: 'పంచమి ఉ.9.49', nakshatram: 'హస్త తె.5.10', varjyam: 'ప.వ. 1.42 – 3.17', festival: 'త్యాగరాజస్వామి ఆరాధన' },
+      28: { lunar: 'పుష్య బహుళ', tithi: 'షష్ఠి ఉ.9.02', nakshatram: 'చిత్ర తె.5.24', varjyam: 'ప.వ. 1.14 – 2.51', festival: '' },
+      29: { lunar: 'పుష్య బహుళ', tithi: 'సప్తమి ఉ.8.45', nakshatram: 'స్వాతి తె.6.07', varjyam: 'ఉ.వ. 11.10 – 12.48', festival: '' },
+      30: { lunar: 'పుష్య బహుళ', tithi: 'అష్టమి ఉ.8.57', nakshatram: 'విశాఖ పూర్తి', varjyam: 'ప.వ. 11.58 – 1.39', festival: '' },
+      31: { lunar: 'పుష్య బహుళ', tithi: 'నవమి ఉ.9.43', nakshatram: 'విశాఖ ఉ.7.14', varjyam: 'ప.వ. 11.31 – 1.14', festival: '' },
+    };
+
+    // Highlight festivals across Feb – Dec 2027 (key: "month-day")
+    const HIGHLIGHTS_2027 = {
+      '1-11': 'శ్రీ పంచమి (Sri Panchami)',
+      '1-13': 'రథసప్తమి, కుంభ సంక్రమణం (Ratha Saptami)',
+      '1-17': 'సర్వ ఏకాదశి, భీష్మ ఏకాదశి, అంతర్వేది తీర్థం',
+      '1-20': 'మాఘ పౌర్ణమి (Magha Pournami)',
+      '2-6': 'మహాశివరాత్రి (Maha Shivaratri)',
+      '2-10': 'చంద్రోదయం, రంజాన్ (Ramzan)',
+      '2-22': 'హోలీ (Holi)',
+      '2-26': 'గుడ్ ఫ్రైడే (Good Friday)',
+      '3-7': 'శ్రీ ప్లవంగ నామ సంవత్సర ఉగాది (Ugadi)',
+      '3-15': 'శ్రీరామనవమి, భద్రాచలం శ్రీరామకళ్యాణం',
+      '4-9': 'పరశురామ జయంతి, అక్షయ తృతీయ, సింహాచల చందనోత్సవము',
+      '4-17': 'బక్రీద్ (Bakrid)',
+      '5-26': 'మాతృశ్రీ గోదావరి పుష్కరారంభం (26-06-2027 – 07-07-2027)',
+      '6-5': 'జగన్నాథ రథయాత్ర, చంద్రోదయం',
+      '6-14': 'తొలి ఏకాదశి, శయనైకాదశి, చాతుర్మాస్య వ్రతారంభము',
+      '7-15': 'భారత స్వాతంత్ర్య దినోత్సవము (Independence Day)',
+      '7-24': 'శ్రీకృష్ణాష్టమి (Sri Krishna Janmashtami)',
+      '8-4': 'వినాయక చవితి (Vinayaka Chavithi)',
+      '9-10': 'విజయదశమి, రాజ్ఞాం పట్టాభిషేకః (Vijaya Dasami)',
+      '9-29': 'దీపావళి పండుగ, ధనలక్ష్మీపూజ (Diwali)',
+      '10-13': 'కార్తీక పూర్ణిమ (Karthika Pournami)',
+      '11-25': 'శనిత్రయోదశి, క్రిస్మస్ (Christmas)',
+    };
+
+    let selectedMonth = 0; // January 2027
+    let currentModalData = null;
+
+    // DOM Elements
+    const monthPillsEl = document.getElementById('monthPills');
+    const calendarGridEl = document.getElementById('calendarGrid');
+    const currentMonthHeadingEl = document.getElementById('currentMonthHeading');
+    const currentMonthTeluguEl = document.getElementById('currentMonthTelugu');
+    const monthFestivalsListEl = document.getElementById('monthFestivalsList');
+    const modalEl = document.getElementById('panchangamModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const monogramBtn = document.getElementById('monogramBtn');
+    const monogramTooltip = document.getElementById('monogramTooltip');
+    const toggleTipsBtn = document.getElementById('toggleTipsBtn');
+    const tipsPanel = document.getElementById('tipsPanel');
+    const whatsappShareBtn = document.getElementById('whatsappShareBtn');
+
+    function renderMonthPills() {
+      monthPillsEl.innerHTML = '';
+      MONTHS.forEach((m) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const active = m.id === selectedMonth;
+        btn.className = `flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition border ${
+          active
+            ? 'bg-forest text-gold-bright border-gold shadow-sm'
+            : 'bg-white text-forest border-gold/30 hover:bg-gold-soft'
+        }`;
+        btn.textContent = m.short;
+        btn.addEventListener('click', () => {
+          selectedMonth = m.id;
+          renderMonthPills();
+          renderCalendar();
+        });
+        monthPillsEl.appendChild(btn);
+      });
+    }
+
+    function renderCalendar() {
+      const m = MONTHS[selectedMonth];
+      currentMonthHeadingEl.textContent = `${m.name} 2027`;
+      currentMonthTeluguEl.textContent = `${m.telugu} 2027`;
+
+      calendarGridEl.innerHTML = '';
+      const firstDayOfWeek = new Date(2027, selectedMonth, 1).getDay();
+
+      // Empty leading cells
+      for (let i = 0; i < firstDayOfWeek; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'min-h-[60px] sm:min-h-[72px] bg-gray-50/60';
+        calendarGridEl.appendChild(empty);
+      }
+
+      const festivalsThisMonth = [];
+
+      for (let day = 1; day <= m.days; day++) {
+        const dateObj = new Date(2027, selectedMonth, day);
+        const dow = dateObj.getDay();
+        const isSunday = dow === 0;
+
+        let festivalText = '';
+        if (selectedMonth === 0 && JAN_2027_DATA[day]) {
+          festivalText = JAN_2027_DATA[day].festival;
+        } else if (HIGHLIGHTS_2027[`${selectedMonth}-${day}`]) {
+          festivalText = HIGHLIGHTS_2027[`${selectedMonth}-${day}`];
+        }
+
+        if (festivalText) {
+          festivalsThisMonth.push({ day, text: festivalText });
+        }
+
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = `min-h-[60px] sm:min-h-[72px] p-1.5 sm:p-2 flex flex-col items-center justify-between text-center transition hover:bg-gold-soft/70 active:bg-gold-soft focus:outline-none relative ${
+          festivalText ? 'bg-gold-soft/30' : 'bg-white'
+        }`;
+
+        const numClass = isSunday || (selectedMonth === 0 && day === 26)
+          ? 'text-red-600'
+          : 'text-forest';
+
+        cell.innerHTML = `
+          <span class="text-sm sm:text-base font-bold ${numClass} leading-none">${day}</span>
+          ${
+            festivalText
+              ? `<span class="mt-1 inline-block w-2 h-2 rounded-full bg-gold shadow-sm" title="${festivalText}"></span>
+                 <span class="hidden sm:block font-telugu text-[9px] text-forest/80 leading-tight line-clamp-1 w-full truncate">${festivalText}</span>`
+              : `<span class="mt-1 h-2"></span>`
+          }
+        `;
+
+        cell.addEventListener('click', () => openDateModal(day, dow, festivalText));
+        calendarGridEl.appendChild(cell);
+      }
+
+      // Render Festivals List
+      monthFestivalsListEl.innerHTML = '';
+      if (festivalsThisMonth.length === 0) {
+        monthFestivalsListEl.innerHTML = `<li class="text-gray-500">Select a date on the calendar to view weekday timings.</li>`;
+      } else {
+        festivalsThisMonth.forEach((f) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-2.5 cursor-pointer hover:bg-gold-soft/50 p-1.5 rounded-lg transition';
+          li.innerHTML = `
+            <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-forest text-gold-bright font-sans font-bold text-xs flex items-center justify-center">
+              ${f.day}
+            </span>
+            <span class="pt-1 leading-snug">${f.text}</span>
+          `;
+          li.addEventListener('click', () => {
+            const dow = new Date(2027, selectedMonth, f.day).getDay();
+            openDateModal(f.day, dow, f.text);
+          });
+          monthFestivalsListEl.appendChild(li);
+        });
+      }
+    }
+
+    function openDateModal(day, dow, festivalText) {
+      const m = MONTHS[selectedMonth];
+      const fullData = selectedMonth === 0 ? JAN_2027_DATA[day] : null;
+
+      document.getElementById('modalDateEng').textContent = `${m.name} ${day}, 2027`;
+      const lunarLabel = fullData ? ` • ${fullData.lunar}` : '';
+      document.getElementById('modalDateTel').textContent = `${WEEKDAYS_TE[dow]} (${WEEKDAYS_EN[dow]})${lunarLabel}`;
+
+      const festBox = document.getElementById('modalFestivalBox');
+      if (festivalText) {
+        document.getElementById('modalFestivalText').textContent = festivalText;
+        festBox.classList.remove('hidden');
+      } else {
+        festBox.classList.add('hidden');
+      }
+
+      document.getElementById('modalTithi').textContent = fullData ? fullData.tithi : 'Available in full 365-day edition';
+      document.getElementById('modalNakshatram').textContent = fullData ? fullData.nakshatram : 'Available in full 365-day edition';
+      document.getElementById('modalVarjyam').textContent = fullData ? fullData.varjyam : 'Available in full 365-day edition';
+      document.getElementById('modalSunTimes').textContent = m.sun;
+      document.getElementById('modalRahuDur').textContent = WEEKDAY_TIMINGS[dow];
+
+      const protoNote = document.getElementById('modalPrototypeNote');
+      if (fullData) {
+        protoNote.classList.add('hidden');
+      } else {
+        protoNote.classList.remove('hidden');
+      }
+
+      currentModalData = {
+        dateStr: `${m.name} ${day}, 2027 (${WEEKDAYS_TE[dow]})`,
+        tithi: fullData ? fullData.tithi : '—',
+        nakshatram: fullData ? fullData.nakshatram : '—',
+        varjyam: fullData ? fullData.varjyam : '—',
+        festival: festivalText || '',
+        rahuDur: WEEKDAY_TIMINGS[dow],
+      };
+
+      modalEl.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      modalEl.classList.add('hidden');
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) closeModal();
+    });
+
+    // Monogram Tooltip
+    monogramBtn.addEventListener('click', () => {
+      monogramTooltip.classList.toggle('hidden');
+      setTimeout(() => monogramTooltip.classList.add('hidden'), 2800);
+    });
+
+    // Tips Toggle
+    toggleTipsBtn.addEventListener('click', () => {
+      tipsPanel.classList.toggle('hidden');
+    });
+
+    // WhatsApp Share Button
+    whatsappShareBtn.addEventListener('click', () => {
+      if (!currentModalData) return;
+      const lines = [
+        `*SRI GOWTHAMI — 2027 Panchangam*`,
+        `📅 *${currentModalData.dateStr}*`,
+      ];
+      if (currentModalData.festival) lines.push(`🎉 *పండుగ / విశేషం:* ${currentModalData.festival}`);
+      lines.push(`🌙 *తిథి:* ${currentModalData.tithi}`);
+      lines.push(`⭐ *నక్షత్రం:* ${currentModalData.nakshatram}`);
+      lines.push(`⏳ *వర్జ్యం:* ${currentModalData.varjyam}`);
+      lines.push(`⚠️ ${currentModalData.rahuDur}`);
+      lines.push(`\n_Sri Gowthami — Built on Trust & Transparency_`);
+      lines.push(`www.gowthamigroup.com | +91 986 663 6279`);
+
+      const url = `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    // Initialize
+    renderMonthPills();
+    renderCalendar();
+  </script>
+</body>
+</html>
